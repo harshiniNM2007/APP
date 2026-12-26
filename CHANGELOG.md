@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8a68026] - 2026-12-26 11:48:45 IST
+
+- **Progression**: `0bc95d4` --> `8a68026`
+- **Old Commit Hash**: `0bc95d4`
+- **New Commit Hash**: `8a68026`
+- **Timestamp (IST)**: `2026-12-26 11:48:45 IST`
+- **Commit Message**: `feat(medcabinet): build complete MedCabinet Flutter app and APK workflow`
+
+### Progression Summary
+Built the complete MedCabinet Flutter app in `Source-Code/` (42 files, 8,486 insertions) with Material 3 light/dark themes, accessible UI, and 5-tab navigation (Home, Medicines, First Aid, Alerts, Settings).
+Implemented medicine CRUD with validation, strict barcode/QR/GS1 scanning with fallback review, DST-safe expiry countdowns, deduplicated expiry and low-stock alert rules, first-aid inventory checklist, location-neutral disposal reminders, and JSON backup/export.
+Added unit and widget tests (`test/models_test.dart`, `test/widget_test.dart`) plus `.github/workflows/build-apk.yml` to build and upload `medcabinet-release-apk` via GitHub Actions.
+Verified 37 Dart files with 0 broken imports and 0 unsafe disposal-copy matches (local `flutter` SDK was not installed on this PC).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-26__11-00-49.log` (2,232 bytes, active/locked by the running keylogger) and `2026-12-26__10-09-49.log` (6,698 bytes) span this development session.
+The earlier log covers the full 10-prompt build sequence from initial setup and dashboard creation through alert rules, first-aid checklist, disposal reminders, and settings.
+The latest active log could not be read directly because the running keylogger process holds an exclusive file lock.
+All staged changes match the MedCabinet build prompts and the user's request to push the project and generate an Android APK via GitHub Actions.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
