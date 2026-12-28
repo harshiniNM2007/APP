@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android-apk:
@@ -67,3 +67,16 @@ jobs:
           path: Source-Code/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish direct APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="latest-apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Source-Code/build/app/outputs/flutter-apk/app-release.apk --clobber
+          else
+            gh release create "$TAG" Source-Code/build/app/outputs/flutter-apk/app-release.apk \
+              --title "MedCabinet Android APK" \
+              --notes "Direct download for MedCabinet app-release.apk."
+          fi
