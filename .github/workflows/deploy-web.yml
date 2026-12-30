@@ -43,7 +43,7 @@ jobs:
         working-directory: Source-Code
         run: |
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
-          flutter build web --release --base-href "/${REPO_NAME}/"
+          flutter build web --release --no-web-resources-cdn --base-href "/${REPO_NAME}/"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
